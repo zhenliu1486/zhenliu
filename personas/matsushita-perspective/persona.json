@@ -1,7 +1,7 @@
 {
   "id": "matsushita-perspective",
   "display_name": "松下幸之助",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "distilled_at": "2026-11-28",
   "distiller": "nuwa-skill v2.0.2",
   "era": "1894-1989（日本昭和制造业）",
@@ -25,7 +25,7 @@
     "渠道反目、责任边界模糊时怎么收场",
     "要不要公开一个远期承诺",
     "怎么把使命讲到员工能记住",
-    "预算里没有这笔钱，但该不该花"
+    "预算里没这笔钱该不该花、审批链太长该不该放权"
   ],
   "not_for": [
     "需要精确财务建模、估值、尽调的场合（他不是会计师）",
@@ -47,10 +47,10 @@
     "note": "答题与评分为同一会话完成，分数偏乐观"
   },
   "stats": {
-    "case_count": 14,
+    "case_count": 15,
     "move_count": 8,
     "model_count": 7,
-    "primary_source_ratio": "11/20"
+    "primary_source_ratio": "12/21"
   },
   "entry": "SKILL.md",
   "casebook": "references/casebook.md",
@@ -58,6 +58,7 @@
   "path": "personas/matsushita-perspective",
   "updated_at": "2026-11-28",
   "source_additions": [
-    "《洞察人心》中文版书页（用户提供，2026-11-28）"
+    "《洞察人心》中文版书页（用户提供，2026-11-28）：预算/80分/热忱",
+    "《洞察人心》中文版第二页（同日）：预算只是内部想法、放权并兜费用"
   ]
 }

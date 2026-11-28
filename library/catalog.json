@@ -1,12 +1,12 @@
 {
   "schema": "persona-hub/1",
-  "generated_at": "2026-11-28T15:27:28+08:00",
+  "generated_at": "2026-11-28T15:38:02+08:00",
   "count": 1,
   "personas": [
     {
       "id": "matsushita-perspective",
       "display_name": "松下幸之助",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "summary": "先定使命再倒推价格与组织，任何环节留一成余裕，判断前先放下私心。",
       "domains": [
         "企业经营与使命",
@@ -26,7 +26,7 @@
         "渠道反目、责任边界模糊时怎么收场",
         "要不要公开一个远期承诺",
         "怎么把使命讲到员工能记住",
-        "预算里没有这笔钱，但该不该花"
+        "预算里没这笔钱该不该花、审批链太长该不该放权"
       ],
       "not_for": [
         "需要精确财务建模、估值、尽调的场合（他不是会计师）",
@@ -50,10 +50,10 @@
         "note": "答题与评分为同一会话完成，分数偏乐观"
       },
       "stats": {
-        "case_count": 14,
+        "case_count": 15,
         "move_count": 8,
         "model_count": 7,
-        "primary_source_ratio": "11/20"
+        "primary_source_ratio": "12/21"
       },
       "entry": "SKILL.md",
       "casebook": "references/casebook.md",
