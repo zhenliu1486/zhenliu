@@ -9,7 +9,7 @@
 
 用法：
     python3 scripts/persona_hub.py catalog
-    python3 scripts/persona_hub.py scan --root ~/.claude/skills --root ~/work/persona-hub/personas
+    python3 scripts/persona_hub.py scan --root ~/.claude/skills --root ~/work/zhenliu/personas
     PERSONA_HUB_ROOTS="~/.claude/skills:~/.agents/skills" python3 scripts/persona_hub.py scan
 """
 

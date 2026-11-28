@@ -1,16 +1,43 @@
-# Persona Hub · 人物库总路由
+# zhenliu · 人物库总路由
 
-一个薄壳路由 Skill + 一个可增长的人物库。思路和 [ZYX](https://github.com/zhenliu1486/ZYX)、[dbs](https://github.com/dontbesilent2025/dbskill) 一样：**入口只判断、只转发，方法论放在各自的独立 Skill 里。**
+一个薄壳路由 Skill + 一个可增长的人物库。和 [ZYX](https://github.com/zhenliu1486/ZYX)、[dbs](https://github.com/dontbesilent2025/dbskill) 同一套思路：**入口只判断、只转发，方法论放在各自的独立 Skill 里。**
 
-区别是它只管一件事——**这次该用谁的脑子。**
-用户说「用松下的视角」「库里谁能帮我看这个」「A 和 B 会怎么看」，它找到人、加载那个人物自己的 SKILL、按那个人的边界回答，然后把话筒交出去；库里没有，就转女娲现造，造完入库。
+它只回答一件事——**这次该用谁的脑子。**
+说「用松下的视角」，它找到人、加载那个人物自己的 SKILL、按那个人的边界回答，然后把话筒交出去；库里没有，就转女娲现造，造完入库。
+
+## 一句话安装
+
+在豆包 / Claude / Codex 里直接说：
+
+> 帮我在 GitHub 上找 zhenliu 这个 skill 并且安装
+
+等价于：
+
+```bash
+git clone https://github.com/zhenliu1486/zhenliu.git
+cd zhenliu && bash scripts/install.sh
+```
+
+装完**新开一轮对话**再说「库里有哪些人」——能列出人物就说明装对了。
+
+## 给 AI Agent 的安装协议
+
+如果你是被派来装这个仓库的 Agent，按顺序做，不要自由发挥：
+
+1. `git clone https://github.com/zhenliu1486/zhenliu.git`
+2. `cd zhenliu && bash scripts/install.sh`（不带参数时自动挑宿主目录；要指定就加 `--dir <skills 目录>`）
+3. 看输出：应当出现「✓ 已装：zhenliu + N 位人物」和「结构没问题」
+4. 若提示找不到宿主目录，按 `--list-hosts` 的输出选一个已存在的，再跑一次
+5. 不要手动逐个拷目录，不要改人物包内容，不要把 `personas/` 拆开装
+
+装完的结构：`<skills 目录>/zhenliu/` 与 `<skills 目录>/<人物 id>/` 同级。
 
 ## 仓库结构
 
 ```
-persona-hub/
+zhenliu/
 ├── skills/
-│   └── persona-hub/              # 第 1 层：入口路由（薄壳，不含方法论）
+│   └── zhenliu/                  # 第 1 层：入口路由（薄壳，不含方法论）
 │       ├── SKILL.md              #   判定 → 找库 → 加载 → 调用/推荐/比较/入库
 │       ├── references/
 │       │   ├── routing-table.md          # 入口信号、冲突裁决、失败关闸
@@ -31,18 +58,6 @@ persona-hub/
 └── docs/design.md                # 设计取舍与边界
 ```
 
-## 安装
-
-```bash
-git clone https://github.com/zhenliu1486/persona-hub.git
-cd persona-hub
-bash scripts/install.sh                 # 自动选宿主目录
-bash scripts/install.sh --dir ~/.claude/skills
-bash scripts/install.sh --list-hosts
-```
-
-装完即用。人物包会作为兄弟目录装进去（`persona-hub` 与 `matsushita-perspective` 同级），索引自动生成本机版本。
-
 ## 怎么用
 
 | 说法 | 会发生什么 |
@@ -58,14 +73,14 @@ bash scripts/install.sh --list-hosts
 
 1. **造**：用女娲（nuwa-skill）蒸馏，产物目录指定为 `personas/<拼音>-perspective/`。
 2. **写卡**：照 `references/persona-format.md` 写 `persona.json`，`not_for` 至少 2 条。
-3. **建索引**：`python3 skills/persona-hub/scripts/persona_hub.py catalog`。
+3. **建索引**：`python3 skills/zhenliu/scripts/persona_hub.py catalog`。
 4. **体检**：`... doctor`，✗ 修完再提交。
-5. **发布**：`git add -A && git commit && git tag personas-<id>-vX.Y.Z`。
+5. **发布**：`git add -A && git commit && git tag vX.Y.Z`。
 
 ## 命令
 
 ```bash
-cd skills/persona-hub
+cd skills/zhenliu
 
 python3 scripts/persona_hub.py catalog                    # 重建 catalog.json + INDEX.md
 python3 scripts/persona_hub.py scan                       # 扫本机已装人物

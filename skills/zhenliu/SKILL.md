@@ -1,17 +1,18 @@
 ---
-name: persona-hub
+name: zhenliu
 description: 已蒸馏人物的总路由与人物库：用户说「用某人的视角」「某人会怎么看」「库里有哪些人」「比较两个人」时，找到对的人、加载他的 SKILL、按他的边界回答；要造新人物转女娲。不在一般性问题上自动触发。
 ---
 
-# 人物库 · 总路由（Persona Hub）
+# zhenliu · 人物库总路由
 
 这是一层薄壳：**判断用户要的是哪个人的脑子，找到他，加载他，然后退到后面。**
 它不生产方法论，也不替人物说话——方法论归女娲，话归人物自己。
+仓库：https://github.com/zhenliu1486/zhenliu
 
 ## 三层结构
 
 ```
-persona-hub/                 # 第 1 层：入口路由（本 Skill，薄壳）
+zhenliu/                     # 第 1 层：入口路由（本 Skill，薄壳）
 ├── SKILL.md                 #   判定 → 找库 → 加载 → 回答 / 推荐 / 比较 / 入库
 ├── references/
 │   ├── routing-table.md     #   各类说法的判定信号与失败关闸
@@ -80,7 +81,7 @@ library/                     # 第 3 层：库的索引
 
 ## 管库
 
-在 `skills/persona-hub/` 目录下运行：
+在 `skills/zhenliu/` 目录下运行：
 
 ```bash
 python3 scripts/persona_hub.py catalog          # 重建 catalog.json 与 INDEX.md
@@ -110,6 +111,13 @@ python3 scripts/persona_hub.py recommend "订单掉四成要不要裁人"   # �
 ## 与 ZYX 的关系
 
 ZYX 的 R1（「一个人」）负责**造**，本库负责**存和用**。两者可以并存：ZYX 判定出「这是要找一个人的脑子」时，可以转给本库；本库判定出「库里没有、要新造」时，转回女娲。不要互相嵌套路由超过一层。
+
+## 安装（别人怎么找到我）
+
+- 仓库：`https://github.com/zhenliu1486/zhenliu`，GitHub 搜 `zhenliu` 即可。
+- 一条命令：`git clone https://github.com/zhenliu1486/zhenliu.git && cd zhenliu && bash scripts/install.sh`
+- 装完说「库里有哪些人」，能列出人物就说明装对了；装完不会自动出现在会话里，要新开一轮或重载技能列表。
+- 别人问「这个 skill 怎么装」时，直接给上面三行，不要让他手动拷目录。
 
 ## 自检
 

@@ -1,0 +1,20 @@
+# CHANGELOG
+
+## v0.2.0 — 2026-11-28
+
+改名，为了「一句话找到并安装」。
+
+- 仓库与入口 Skill 由 `persona-hub` 统一改名为 **`zhenliu`**（仓库：`zhenliu1486/zhenliu`）。
+- 安装目录变为 `<skills>/zhenliu/`，安装脚本、README、路径引用同步更新。
+- README 增加「一句话安装」与「给 AI Agent 的安装协议」，别人说「找 zhenliu 这个 skill 并安装」即可完成。
+- `install.sh` 末尾提示「新开一轮对话说库里有哪些人」用于验证。
+
+## v0.1.0 — 2026-11-28
+
+初版。
+
+- 新增 `zhenliu` 薄壳路由：点名调用 / 无点名推荐 / 造人衔接 / 双人比较 / 管库五个入口。
+- 新增 `persona.json` 元数据规范（`not_for` 为入库硬门槛）。
+- 新增 `persona_hub.py` 四个子命令：`catalog` / `scan` / `doctor` / `recommend`。
+- 新增 `scripts/install.sh`：一键装路由 + 全部人物，自动生成本机索引并体检。
+- 首个库藏：`matsushita-perspective`（松下幸之助，女娲 v2.0.2 蒸馏，14 张案例卡，未独立盲评）。
