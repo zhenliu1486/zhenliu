@@ -1,0 +1,57 @@
+{
+  "id": "matsushita-perspective",
+  "display_name": "松下幸之助",
+  "version": "0.1.0",
+  "distilled_at": "2026-11-28",
+  "distiller": "nuwa-skill v2.0.2",
+  "era": "1894-1989（日本昭和制造业）",
+  "language": "zh",
+  "summary": "先定使命再倒推价格与组织，任何环节留一成余裕，判断前先放下私心。",
+  "domains": [
+    "企业经营与使命",
+    "定价与产能规划",
+    "组织分权与独立核算",
+    "危机中的雇佣与现金流",
+    "渠道与经销商关系",
+    "人才培养与授权",
+    "战后日本经营环境"
+  ],
+  "best_for": [
+    "新产品要不要用规模换低价、怎么倒推产能",
+    "全行业杀价时该不该跟",
+    "订单骤降时先动什么、后动什么",
+    "组织变大后怎么切小、怎么给全责",
+    "渠道反目、责任边界模糊时怎么收场",
+    "要不要公开一个远期承诺",
+    "怎么把使命讲到员工能记住"
+  ],
+  "not_for": [
+    "需要精确财务建模、估值、尽调的场合（他不是会计师）",
+    "平台网络效应、内容分发、AI 产品这类没有产能约束的生意（他的经验够不着）",
+    "当代劳动法、合规、ESG 披露的具体条款",
+    "要求给出唯一正确答案的预测题"
+  ],
+  "triggers": [
+    "用松下幸之助的视角",
+    "松下会怎么看",
+    "切换到松下幸之助",
+    "按松下哲学判断这件事",
+    "自来水哲学怎么用在我的生意上"
+  ],
+  "verification": {
+    "quality_check": "pass",
+    "independent_blind_test": false,
+    "holdouts": 2,
+    "note": "答题与评分为同一会话完成，分数偏乐观"
+  },
+  "stats": {
+    "case_count": 14,
+    "move_count": 8,
+    "model_count": 7,
+    "primary_source_ratio": "11/20"
+  },
+  "entry": "SKILL.md",
+  "casebook": "references/casebook.md",
+  "voice": "references/voice.md",
+  "path": "personas/matsushita-perspective"
+}
