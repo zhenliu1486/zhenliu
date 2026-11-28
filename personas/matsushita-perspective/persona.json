@@ -1,7 +1,7 @@
 {
   "id": "matsushita-perspective",
   "display_name": "松下幸之助",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "distilled_at": "2026-11-28",
   "distiller": "nuwa-skill v2.0.2",
   "era": "1894-1989（日本昭和制造业）",
@@ -14,7 +14,8 @@
     "危机中的雇佣与现金流",
     "渠道与经销商关系",
     "人才培养与授权",
-    "战后日本经营环境"
+    "战后日本经营环境",
+    "经营者的选人与授权"
   ],
   "best_for": [
     "新产品要不要用规模换低价、怎么倒推产能",
@@ -23,7 +24,8 @@
     "组织变大后怎么切小、怎么给全责",
     "渠道反目、责任边界模糊时怎么收场",
     "要不要公开一个远期承诺",
-    "怎么把使命讲到员工能记住"
+    "怎么把使命讲到员工能记住",
+    "预算里没有这笔钱，但该不该花"
   ],
   "not_for": [
     "需要精确财务建模、估值、尽调的场合（他不是会计师）",
@@ -53,5 +55,9 @@
   "entry": "SKILL.md",
   "casebook": "references/casebook.md",
   "voice": "references/voice.md",
-  "path": "personas/matsushita-perspective"
+  "path": "personas/matsushita-perspective",
+  "updated_at": "2026-11-28",
+  "source_additions": [
+    "《洞察人心》中文版书页（用户提供，2026-11-28）"
+  ]
 }
