@@ -64,6 +64,12 @@ if [ -f "$ROOT/library/INDEX.md" ]; then
   cp "$ROOT/library/INDEX.md" "$TARGET/$SKILL_NAME/library/INDEX.md"
 fi
 
+# 书库随路由一起装（书不是独立技能，只在这个 SKILL 里用）
+if [ -d "$ROOT/books" ]; then
+  rm -rf "$TARGET/$SKILL_NAME/books"
+  cp -R "$ROOT/books" "$TARGET/$SKILL_NAME/books"
+fi
+
 n=0
 for p in "$ROOT"/personas/*/; do
   [ -d "$p" ] || continue
@@ -73,7 +79,12 @@ for p in "$ROOT"/personas/*/; do
   n=$((n + 1))
 done
 
-echo "✓ 已装：$SKILL_NAME + $n 位人物 → $TARGET"
+b=0
+for d in "$ROOT"/books/*/; do
+  [ -d "$d" ] && b=$((b + 1))
+done
+
+echo "✓ 已装：$SKILL_NAME + $n 位人物 + $b 本书 → $TARGET"
 
 python3 "$TARGET/$SKILL_NAME/scripts/persona_hub.py" \
   scan --root "$TARGET" --out "$TARGET/$SKILL_NAME/library/registry.local.json" \

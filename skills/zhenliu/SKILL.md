@@ -17,6 +17,7 @@ zhenliu/                     # 第 1 层：入口路由（本 Skill，薄壳）
 ├── references/
 │   ├── routing-table.md     #   各类说法的判定信号与失败关闸
 │   ├── persona-format.md    #   persona.json 字段规范与入库流程
+│   ├── book-format.md       #   书库 frontmatter 规范与入库门槛
 │   └── comparison-protocol.md  # 双人比较的作答与呈现协议
 ├── scripts/persona_hub.py   #   catalog / scan / doctor 三个子命令
 └── evals/routing-cases.md   #   路由回归用例
@@ -25,6 +26,9 @@ personas/<id>/               # 第 2 层：每个人物一个独立 Skill（女�
 ├── SKILL.md
 ├── persona.json             #   库的元数据：能问什么、不能问什么
 └── references/casebook.md、voice.md、research/…
+
+books/<id>/                  # 第 2 层·书库：一本长内容一个框架 Skill（可调用，不扮演作者）
+└── SKILL.md                 #   元数据写在 frontmatter：title/author/domains/best_for/not_for/triggers
 
 library/                     # 第 3 层：库的索引
 ├── catalog.json             #   仓库内人物清单（提交进 git，路径相对仓库）
@@ -39,6 +43,7 @@ library/                     # 第 3 层：库的索引
 | 「用 X 的视角」「X 会怎么看」「切换到 X」+ 一个具体问题 | **调用**（下节） |
 | 只有问题、没说人：「这事该找谁想」「库里谁能帮我看这个」 | **推荐** |
 | 「把这个人／这本书／这个访谈做成 skill」「再造一个 X」 | **造人** → 女娲 |
+| 「用《X》的框架看」「这本书怎么用」「书库里有什么」 | **书库**（下节） |
 | 「X 的 skill 更新一下」「加进他最近的观点」 | **更新** → 女娲更新流程 |
 | 「A 和 B 会怎么看同一件事」「这两个人有什么不同」 | **比较** |
 | 「库里有哪些人」「体检一下人物库」 | **管库** |
@@ -79,6 +84,17 @@ library/                     # 第 3 层：库的索引
 
 不给总分，不裁判谁对。用户要一个结论时，说明「这是你的取舍，不是他们的胜负」。细节见 `references/comparison-protocol.md`。
 
+## 书库
+
+书库存的是「一套可调用的框架」，不是人格。判定信号：点名一本书问「怎么用／怎么看」，或问「书库里有什么」。
+
+1. **定位**：读 `library/catalog.json` 的 `books`，按 `title`、`id`、`triggers` 三路匹配；装在本机时直接读 `books/<id>/SKILL.md`。找不到就说「书库没有这本」，给 1–2 本最接近的，不硬套。
+2. **只加载一本**：先读它的「可调用的模型」和「判断清单」，再把用户的具体情境代进去。不要一次端三本书的分类法。
+3. **不扮演作者**：书给的是框架，不是人。要「某个人的视角」走人物库；要「作者本人会怎么说」转女娲现造。原话只在书里有明确短句时引用，且不编。
+4. **命中 `not_for` 不硬用**：一句话说明这本书在这事上够不着，换书或转 dbs。
+5. **跨书只给分歧点**：两本书的框架打架时，写清各自看见什么、漏掉什么，不给总分、不裁判谁对。
+6. **落到动作**：回答末尾至少给一条这周能做的动作，否则就是读后感。
+
 ## 管库
 
 在 `skills/zhenliu/` 目录下运行：
@@ -90,7 +106,8 @@ python3 scripts/persona_hub.py doctor           # 体检：缺文件、id 重复
 python3 scripts/persona_hub.py recommend "订单掉四成要不要裁人"   # 命令行也能出候选
 ```
 
-- `catalog` 只读仓库 `personas/`，产出相对路径，可安全提交。
+- `catalog` 只读仓库 `personas/` 与 `books/`，产出相对路径，可安全提交。
+- `scan` 只扫人物（书随路由一起装，不单独落目录）。
 - `scan` 会扫 `PERSONA_HUB_ROOTS` 环境变量里的目录（默认 `~/.doubao/agent_mode/workspace/.user_skills`、`~/.claude/skills`、`~/.openclaw/skills`、`~/.agents/skills`），路径写成 `~/…`，不进 git。
 - 体检发现 `✗` 就先修，不要带着坏库去推荐。
 
@@ -100,6 +117,7 @@ python3 scripts/persona_hub.py recommend "订单掉四成要不要裁人"   # �
 - 不做商业诊断、文案修改、决策记录：那是 dbs 的活；本库只在需要「某个人的脑子」时介入。
 - 不把人物当算命先生：涉及在世非公众人物的私生活、当事人隐私、未公开的商业内情，只按材料答，不推断。
 - 不替人物编没说过的话：人物 Skill 里没有的原话，不加引号。
+- 不把书当作者本人：书库只提供框架；要作者人格、语气、临场判断，走人物库或女娲，不在书库里演。
 
 ## 失败关闭
 

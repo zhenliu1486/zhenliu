@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v0.3.7 — 2026-11-29
+
+书库上线：人物库之外，加一层「可调用的框架」。
+
+- 新增 `books/` 与 30 本书的框架包（纳瓦尔宝典书单首批），每本一个 `SKILL.md`：核心命题、5 个可调用模型、判断清单、边界与误用、与其他书的关系。
+- `persona_hub.py` 升到 catalog schema `persona-hub/2`：`catalog` 同时索引人物与书，`doctor` 检查书的 `not_for`／篇幅／绝对路径，`recommend` 把书也纳入候选。
+- `install.sh` 把 `books/` 随路由一起装；INDEX.md 拆成「人物 / 书」两张表。
+- 路由新增「书库」：点名一本书走 `books/<id>`，不扮演作者、不编原话；要作者人格仍走人物库或女娲。
+- 人物包 `matsushita-perspective` 不变（v0.3.4）。
+
 ## v0.3.6 — 2026-11-28
 
 接进 ZYX 路由（zyx v1.7.1）。

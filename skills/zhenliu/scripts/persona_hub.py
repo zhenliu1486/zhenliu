@@ -2,7 +2,7 @@
 """persona_hub.py — 人物库的索引与体检工具。
 
 子命令：
-    catalog                重建 library/catalog.json 与 library/INDEX.md（只读仓库 personas/）
+    catalog                重建 library/catalog.json 与 library/INDEX.md（读仓库 personas/ 与 books/）
     scan                   扫描本机已安装的人物，生成 library/registry.local.json
     doctor                 体检：缺文件、id 重复、not_for 不足、描述超长、绝对路径
     recommend "<问题>"     按关键词给 1–3 个候选人物（命令行用，不替代运行时判断）
@@ -24,6 +24,7 @@ from pathlib import Path
 SKILL_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = Path(__file__).resolve().parents[3]
 PERSONAS_DIR = REPO_ROOT / "personas"
+BOOKS_DIR = (REPO_ROOT / "books") if (REPO_ROOT / "books").is_dir() else (SKILL_DIR / "books")
 LIB_DIR = (REPO_ROOT / "library") if PERSONAS_DIR.is_dir() else (SKILL_DIR / "library")
 
 DEFAULT_ROOTS = [
@@ -55,6 +56,11 @@ def read_frontmatter(path: Path) -> dict:
         elif key and line.startswith(" "):
             data[key] = (data[key] + " " + line.strip()).strip()
     return data
+
+
+def split_list(s: str) -> list[str]:
+    """frontmatter 里的列表写成「甲、乙、丙」，按中文顿号/分号拆开。"""
+    return [x.strip() for x in re.split(r"[、；;]", s or "") if x.strip()]
 
 
 def display_path(p: Path) -> str:
@@ -137,12 +143,52 @@ def collect_repo_personas() -> list[dict]:
     return out
 
 
+def load_book(bdir: Path, source: str = "repo") -> dict | None:
+    """书库条目：books/<id>/SKILL.md，元数据写在 frontmatter（列表用「、」分隔）。"""
+    skill = bdir / "SKILL.md"
+    if not skill.exists():
+        return None
+    fm = read_frontmatter(skill)
+    desc = fm.get("description", "")
+    auto = re.sub(r"^《[^》]+》的可调用脑[：:]\s*", "", desc).split("。")[0].strip()
+    return {
+        "id": bdir.name,
+        "kind": "book",
+        "title": fm.get("title") or fm.get("name") or bdir.name,
+        "author": fm.get("author", ""),
+        "version": fm.get("version", "0.0.0"),
+        "category": fm.get("category", ""),
+        "summary": fm.get("summary") or (auto[:60] if auto else desc[:40]),
+        "domains": split_list(fm.get("domains")),
+        "best_for": split_list(fm.get("best_for")),
+        "not_for": split_list(fm.get("not_for")),
+        "triggers": split_list(fm.get("triggers")),
+        "status": fm.get("status", "active"),
+        "source": source,
+        "path": f"books/{bdir.name}",
+    }
+
+
+def collect_repo_books() -> list[dict]:
+    out = []
+    if not BOOKS_DIR.is_dir():
+        return out
+    for bdir in sorted(BOOKS_DIR.iterdir()):
+        if not bdir.is_dir():
+            continue
+        e = load_book(bdir, source="repo")
+        if e:
+            out.append(e)
+    return out
+
+
 def cmd_catalog(args) -> int:
     personas = collect_repo_personas()
-    if not personas:
-        print("✗ personas/ 下没有可用的人物包")
+    books = collect_repo_books()
+    if not personas and not books:
+        print("✗ personas/ 与 books/ 下都没有可用条目")
         return 1
-    ids = [p["id"] for p in personas]
+    ids = [p["id"] for p in personas] + [b["id"] for b in books]
     dups = {i for i in ids if ids.count(i) > 1}
     if dups:
         print(f"✗ id 重复：{', '.join(sorted(dups))}")
@@ -150,17 +196,20 @@ def cmd_catalog(args) -> int:
 
     LIB_DIR.mkdir(parents=True, exist_ok=True)
     payload = {
-        "schema": "persona-hub/1",
+        "schema": "persona-hub/2",
         "generated_at": datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"),
         "count": len(personas),
+        "book_count": len(books),
         "personas": personas,
+        "books": books,
     }
     (LIB_DIR / "catalog.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    rows = ["# 人物库索引", "",
-            f"共 {len(personas)} 位。由 `persona_hub.py catalog` 生成，不要手改。", "",
+    rows = ["# 库索引", "",
+            f"人物 {len(personas)} 位、书 {len(books)} 本。由 `persona_hub.py catalog` 生成，不要手改。",
+            "", "## 人物", "",
             "| 人物 | 一句话 | 擅长（节选） | 别拿他问 | 成熟度 | 目录 |",
             "|---|---|---|---|---|---|"]
     for p in personas:
@@ -170,9 +219,19 @@ def cmd_catalog(args) -> int:
         mature = "独立盲评" if blind else "自测"
         rows.append(f"| **{p['display_name']}** | {p['summary']} | {best} | {notf} | {mature} | `{p['id']}` |")
     rows += ["", "> 推荐时先看「别拿他问」，命中了就不要硬套。", ""]
+
+    if books:
+        rows += ["## 书", "",
+                 "| 书 | 一句话 | 适合问 | 别拿它问 | 作者 | 目录 |",
+                 "|---|---|---|---|---|---|"]
+        for b in books:
+            best = "、".join(b["best_for"][:2]) or "—"
+            notf = "、".join(b["not_for"][:2]) or "—"
+            rows.append(f"| **《{b['title']}》** | {b['summary']} | {best} | {notf} | {b['author']} | `{b['id']}` |")
+        rows += ["", "> 书给的是框架，不是人格：不扮演作者、不编原话。", ""]
     (LIB_DIR / "INDEX.md").write_text("\n".join(rows), encoding="utf-8")
 
-    print(f"✓ catalog：{len(personas)} 位 → {display_path(LIB_DIR / 'catalog.json')}")
+    print(f"✓ catalog：{len(personas)} 位人物、{len(books)} 本书 → {display_path(LIB_DIR / 'catalog.json')}")
     return 0
 
 
@@ -285,12 +344,38 @@ def cmd_doctor(args) -> int:
         if not p.get("has_persona_json"):
             add("!", f"{label} persona.json", "缺，靠推断生成", "照 persona-format.md 补一份")
 
+    books = catalog.get("books", [])
+    if books:
+        add("✓", "书库", f"{len(books)} 本")
+    for b in books:
+        base = BOOKS_DIR / b["id"]
+        label = f"《{b['title']}》"
+        if not (base / "SKILL.md").exists():
+            add("✗", f"{label} 文件", "缺 SKILL.md", "补齐或删掉该目录")
+            continue
+        text = (base / "SKILL.md").read_text(encoding="utf-8", errors="replace")
+        lines = text.count("\n") + 1
+        if lines > LINES_SOFT:
+            add("!", f"{label} 篇幅", f"{lines} 行，建议 {LINES_SOFT} 行内")
+        fm = read_frontmatter(base / "SKILL.md")
+        if len(fm.get("description", "")) > DESC_HARD:
+            add("✗", f"{label} description", f"{len(fm.get('description', ''))} 字，超 {DESC_HARD}")
+        if len(b.get("not_for", [])) < 2:
+            add("✗", f"{label} not_for", f"{len(b.get('not_for', []))} 条，至少 2 条", "写清它在哪会失准")
+        if not b.get("best_for"):
+            add("!", f"{label} best_for", "空", "补 3–8 条用户会问的问题形态")
+        if ABS_PATH.search(text):
+            add("✗", f"{label} 绝对路径", "正文里有本机绝对路径", "改成相对路径")
+
     idx = LIB_DIR / "INDEX.md"
     if not idx.exists():
         add("!", "INDEX.md", "缺", "跑 catalog 会重建")
     else:
-        n = len(re.findall(r"^\| \*\*", idx.read_text(encoding="utf-8"), re.MULTILINE))
-        add("✓" if n == len(personas) else "!", "INDEX.md", f"{n} 行，catalog {len(personas)} 位")
+        text = idx.read_text(encoding="utf-8")
+        p_n = len(re.findall(r"^\| \*\*", text.split("## 书")[0], re.MULTILINE))
+        b_n = len(re.findall(r"^\| \*\*", text.split("## 书")[1], re.MULTILINE)) if "## 书" in text else 0
+        ok = (p_n == len(personas)) and (b_n == len(books))
+        add("✓" if ok else "!", "INDEX.md", f"{p_n} 位人物 / {b_n} 本书，catalog {len(personas)} 位 / {len(books)} 本")
 
     return report(rows, bad, warn)
 
@@ -320,14 +405,20 @@ def cmd_recommend(args) -> int:
     if not path.exists():
         print("✗ 没有索引，先跑 catalog")
         return 1
-    personas = json.loads(path.read_text(encoding="utf-8")).get("personas", [])
+    data = json.loads(path.read_text(encoding="utf-8"))
+    items = list(data.get("personas", []))
+    cat = LIB_DIR / "catalog.json"
+    if cat.exists() and cat.resolve() != path.resolve():
+        items += json.loads(cat.read_text(encoding="utf-8")).get("books", [])
+    elif path.name == "catalog.json":
+        items += data.get("books", [])
     q = bigrams(args.query)
     scored = []
-    for p in personas:
+    for p in items:
         if p.get("status") not in (None, "active"):
             continue
         corpus = bigrams(" ".join(
-            [p.get("summary", ""), " ".join(p.get("domains", [])),
+            [p.get("summary", ""), p.get("title", ""), " ".join(p.get("domains", [])),
              " ".join(p.get("best_for", [])), " ".join(p.get("triggers", []))]
         ))
         score = len(q & corpus)
@@ -335,12 +426,16 @@ def cmd_recommend(args) -> int:
             scored.append((score, p))
     scored.sort(key=lambda x: -x[0])
     if not scored:
-        print("库里没有对得上的人。两条路：现在造一个（女娲），或先用 dbs 做当下判断。")
+        print("库里没有对得上的书或人。两条路：现在造一个（女娲），或先用 dbs 做当下判断。")
         return 0
     for rank, (score, p) in enumerate(scored[:3], 1):
-        print(f"{rank}. {p['display_name']}（匹配 {score}）— {p['summary']}")
+        if p.get("kind") == "book":
+            name = f"书｜《{p['title']}》"
+        else:
+            name = p["display_name"]
+        print(f"{rank}. {name}（匹配 {score}）— {p['summary']}")
         if p.get("not_for"):
-            print(f"   他会失准：{'；'.join(p['not_for'][:2])}")
+            print(f"   它会失准：{'；'.join(p['not_for'][:2])}")
     return 0
 
 
