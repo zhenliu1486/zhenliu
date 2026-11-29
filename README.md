@@ -27,7 +27,7 @@ cd zhenliu && bash scripts/install.sh
 
 1. `git clone https://github.com/zhenliu1486/zhenliu.git`
 2. `cd zhenliu && bash scripts/install.sh`（不带参数时自动挑宿主目录；要指定就加 `--dir <skills 目录>`）
-3. 看输出：应当出现「✓ 已装：zhenliu + N 位人物」和「结构没问题」
+3. 看输出：应当出现「✓ 已装：zhenliu + N 位人物 + M 本书」和「结构没问题」
 4. 若提示找不到宿主目录，按 `--list-hosts` 的输出选一个已存在的，再跑一次
 5. 不要手动逐个拷目录，不要改人物包内容，不要把 `personas/` 拆开装
 
