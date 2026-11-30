@@ -150,7 +150,7 @@ def load_book(bdir: Path, source: str = "repo") -> dict | None:
         return None
     fm = read_frontmatter(skill)
     desc = fm.get("description", "")
-    auto = re.sub(r"^《[^》]+》的可调用脑[：:]\s*", "", desc).split("。")[0].strip()
+    auto = re.sub(r"^《[^》]+》的?\s*(?:可调用脑|R3 深度版)[：:]\s*", "", desc).split("。")[0].strip()
     return {
         "id": bdir.name,
         "kind": "book",
@@ -158,12 +158,15 @@ def load_book(bdir: Path, source: str = "repo") -> dict | None:
         "author": fm.get("author", ""),
         "version": fm.get("version", "0.0.0"),
         "category": fm.get("category", ""),
+        "depth": fm.get("depth", "card"),
+        "capabilities": int(fm["capabilities"]) if str(fm.get("capabilities", "")).isdigit() else 0,
         "summary": fm.get("summary") or (auto[:60] if auto else desc[:40]),
         "domains": split_list(fm.get("domains")),
         "best_for": split_list(fm.get("best_for")),
         "not_for": split_list(fm.get("not_for")),
         "triggers": split_list(fm.get("triggers")),
         "status": fm.get("status", "active"),
+        "origin": fm.get("source", ""),
         "source": source,
         "path": f"books/{bdir.name}",
     }
@@ -222,12 +225,14 @@ def cmd_catalog(args) -> int:
 
     if books:
         rows += ["## 书", "",
-                 "| 书 | 一句话 | 适合问 | 别拿它问 | 作者 | 目录 |",
-                 "|---|---|---|---|---|---|"]
+                 "| 书 | 一句话 | 适合问 | 别拿它问 | 深度 | 作者 | 目录 |",
+                 "|---|---|---|---|---|---|---|"]
         for b in books:
             best = "、".join(b["best_for"][:2]) or "—"
             notf = "、".join(b["not_for"][:2]) or "—"
-            rows.append(f"| **《{b['title']}》** | {b['summary']} | {best} | {notf} | {b['author']} | `{b['id']}` |")
+            depth = (f"R3·{b['capabilities']} 卡"
+                     if b.get("depth") == "r3" and b.get("capabilities") else "框架")
+            rows.append(f"| **《{b['title']}》** | {b['summary']} | {best} | {notf} | {depth} | {b['author']} | `{b['id']}` |")
         rows += ["", "> 书给的是框架，不是人格：不扮演作者、不编原话。", ""]
     (LIB_DIR / "INDEX.md").write_text("\n".join(rows), encoding="utf-8")
 

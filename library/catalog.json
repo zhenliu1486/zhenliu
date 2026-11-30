@@ -1,6 +1,6 @@
 {
   "schema": "persona-hub/2",
-  "generated_at": "2026-11-29T22:56:23+08:00",
+  "generated_at": "2026-11-30T12:00:07+08:00",
   "count": 1,
   "book_count": 30,
   "personas": [
@@ -72,6 +72,8 @@
       "author": "岸见一郎、古贺史健",
       "version": "0.1.0",
       "category": "人性、心智与破局",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "用阿德勒心理学斩断内耗，课题分离、目的论、共同体感觉，不为别人的评价而活",
       "domains": [
         "阿德勒心理学",
@@ -100,6 +102,7 @@
         "这本书怎么讲课题分离"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/beitaoyan-de-yongqi"
     },
@@ -110,6 +113,8 @@
       "author": "彼得·蒂尔",
       "version": "0.1.0",
       "category": "商业、资本与博弈",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "真正值钱的是从无到有的垂直进步与垄断式差异，不是把已有的事做得更多",
       "domains": [
         "创业方向",
@@ -137,6 +142,7 @@
         "这本书怎么找差异化"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/cong0dao1"
     },
@@ -147,6 +153,8 @@
       "author": "保罗·肯尼迪",
       "version": "0.1.0",
       "category": "历史、周期与权力",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "大国兴衰取决于经济基础能否支撑军事与战略野心，过度扩张必然透支",
       "domains": [
         "大国博弈",
@@ -174,6 +182,7 @@
         "这本书怎么讲过度扩张"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/daguo-de-xingshuai"
     },
@@ -184,6 +193,8 @@
       "author": "老子",
       "version": "0.1.0",
       "category": "人性、心智与破局",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "反者道之动、无为而无不为、柔弱胜刚强、知足知止，用减法与顺势处理竞争、权力与欲望",
       "domains": [
         "处世哲学",
@@ -212,6 +223,7 @@
         "这本书怎么讲进退"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/daodejing"
     },
@@ -222,6 +234,8 @@
       "author": "艾·里斯、杰克·特劳特",
       "version": "0.1.0",
       "category": "商业、资本与博弈",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "竞争的终点不在工厂，在用户心智；先找到心智里的空位，再用一个词占住它",
       "domains": [
         "品牌定位",
@@ -250,6 +264,7 @@
         "帮我做一个定位"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/dingwei"
     },
@@ -260,6 +275,8 @@
       "author": "安妮·杜克",
       "version": "0.1.0",
       "category": "认知与决策",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "把决策质量和结果质量拆开，用概率下注、按证据更新，别用一次输赢评价判断",
       "domains": [
         "决策复盘",
@@ -287,6 +304,7 @@
         "像牌手一样想这件事"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/duidu"
     },
@@ -297,6 +315,8 @@
       "author": "梅拉妮·米歇尔",
       "version": "0.1.0",
       "category": "科学、技术与未来",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "复杂系统由大量相互作用的单元组成，整体行为自下而上涌现，不能用还原论拆开预测",
       "domains": [
         "复杂系统",
@@ -324,6 +344,7 @@
         "这是不是复杂系统问题"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/fuza"
     },
@@ -334,6 +355,8 @@
       "author": "保罗·格雷厄姆",
       "version": "0.1.0",
       "category": "人性、心智与破局",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "创造者像画家一样工作，财富靠做出来而不是分出来，创业的本质是增长",
       "domains": [
         "创造力",
@@ -361,6 +384,7 @@
         "这本书怎么讲创造者"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/heike-yu-huajia"
     },
@@ -371,6 +395,8 @@
       "author": "孔飞力",
       "version": "0.1.0",
       "category": "历史、周期与权力",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "从一场妖术恐慌看官僚君主制的张力——皇帝借危机整肃官僚，官僚靠息事宁人自保，底层用谣言找替罪羊",
       "domains": [
         "官僚制度",
@@ -397,6 +423,7 @@
         "这本书怎么讲官僚和皇帝"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/jiaohun"
     },
@@ -407,6 +434,8 @@
       "author": "格雷格·麦吉沃恩",
       "version": "0.1.0",
       "category": "认知与决策",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "不是做更多，而是把资源压到少数真正关键的事上，对 90% 的机会说不",
       "domains": [
         "优先级取舍",
@@ -433,6 +462,7 @@
         "怎么说不"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/jingyao-zhuyi"
     },
@@ -443,6 +473,8 @@
       "author": "摩根·豪泽尔",
       "version": "0.1.0",
       "category": "商业、资本与博弈",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "理财是行为问题不是数学问题，靠足够、复利、尾部事件和留错空间活下来",
       "domains": [
         "金钱行为",
@@ -470,6 +502,7 @@
         "这本书怎么讲存钱和风险"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/jinqian-xinlixue"
     },
@@ -480,6 +513,8 @@
       "author": "芭芭拉·明托",
       "version": "0.1.0",
       "category": "认知与决策",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "结论先行、以上统下、归类分组、逻辑递进，用 SCQA 把话说到对方愿意听",
       "domains": [
         "结构化表达",
@@ -506,6 +541,7 @@
         "用 SCQA 写开场"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/jinzita-yuanli"
     },
@@ -516,6 +552,8 @@
       "author": "沃尔特·艾萨克森",
       "version": "0.1.0",
       "category": "人性、心智与破局",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "用专注、端到端控制、品味与「现实扭曲力场」做出极致产品，也看清这种人格的代价",
       "domains": [
         "产品哲学",
@@ -542,6 +580,7 @@
         "这本书怎么讲专注"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/jobs-zhuan"
     },
@@ -552,6 +591,8 @@
       "author": "尼科洛·马基雅维利",
       "version": "0.1.0",
       "category": "历史、周期与权力",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "剥掉道德包装看权力如何获得与维持，用能力与运气、被畏惧与被爱、狮子与狐狸拆解组织博弈",
       "domains": [
         "权力获取",
@@ -581,6 +622,7 @@
         "这本书怎么讲权力"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/junzhulun"
     },
@@ -591,6 +633,8 @@
       "author": "托马斯·库恩",
       "version": "0.1.0",
       "category": "科学、技术与未来",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "知识不是线性积累，是在范式内解谜、遇反常、进危机、再换范式",
       "domains": [
         "范式",
@@ -618,6 +662,7 @@
         "这是不是范式转移"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/kexue-geming-de-jiegou"
     },
@@ -628,6 +673,8 @@
       "author": "布莱恩·伯勒、约翰·希利亚尔",
       "version": "0.1.0",
       "category": "商业、资本与博弈",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "用杠杆收购案看清资本博弈、代理人问题与拍卖机制",
       "domains": [
         "杠杆收购",
@@ -655,6 +702,7 @@
         "董事会该怎么选"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/menkou-de-yemanren"
     },
@@ -663,36 +711,41 @@
       "kind": "book",
       "title": "纳瓦尔宝典",
       "author": "埃里克·乔根森（整理 Naval Ravikant 的推文与访谈）",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "认知与决策",
-      "summary": "用具体知识、无许可杠杆和长期判断力，把劳动换钱改成资产换钱",
+      "depth": "r3",
+      "capabilities": 19,
+      "summary": "19 张能力卡覆盖财富结构、具体知识、杠杆、判断力、幸福与心智",
       "domains": [
-        "财富与杠杆",
+        "财富杠杆",
         "职业选择",
         "具体知识",
         "判断力",
-        "声誉复利",
-        "幸福与欲望"
+        "幸福与欲望",
+        "心智训练"
       ],
       "best_for": [
         "该不该辞职做个人产品",
         "怎么选杠杆放大产出",
         "为什么很忙却不富",
         "一个机会值不值得长期做",
-        "怎么给自己的时间定价"
+        "总内耗怎么办",
+        "怎么训练判断力"
       ],
       "not_for": [
         "需要精确财务模型与估值",
         "需要行业一手数据与尽调",
-        "大团队管理与组织设计细节",
-        "宏观周期择时"
+        "临床心理治疗与急性危机",
+        "具体投资标的与选股"
       ],
       "triggers": [
         "用《纳瓦尔宝典》的框架看",
         "纳瓦尔会怎么想",
-        "这本书怎么用到我身上"
+        "这本书怎么用到我身上",
+        "用纳瓦尔看我的职业"
       ],
       "status": "active",
+      "origin": "cangjie-skill 官方示例包（基于 240KB 中文文字稿，2026-08-01 完成）",
       "source": "repo",
       "path": "books/naval-baodian"
     },
@@ -703,6 +756,8 @@
       "author": "雷·库兹韦尔",
       "version": "0.1.0",
       "category": "科学、技术与未来",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "技术进步是指数级的，六个纪元层层加速，2045 年前后可能到达智能爆炸的奇点",
       "domains": [
         "技术趋势",
@@ -730,6 +785,7 @@
         "这本书怎么讲指数增长"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/qidian-linjin"
     },
@@ -740,6 +796,8 @@
       "author": "卡尔·纽波特",
       "version": "0.1.0",
       "category": "人性、心智与破局",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "在注意力被算法切碎的时代，能长时间无干扰处理复杂问题的能力就是稀缺资产",
       "domains": [
         "注意力管理",
@@ -766,6 +824,7 @@
         "帮我设计专注时段"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/shendu-gongzuo"
     },
@@ -776,6 +835,8 @@
       "author": "迈克斯·泰格马克",
       "version": "0.1.0",
       "category": "科学、技术与未来",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "智能按目标定义，智能与目标可分离，通用 AI 的目标未必与人类一致，得提前设计对齐与治理",
       "domains": [
         "人工智能",
@@ -803,6 +864,7 @@
         "这本书怎么讲对齐"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/shengming-3"
     },
@@ -813,6 +875,8 @@
       "author": "凯文·凯利",
       "version": "0.1.0",
       "category": "认知与决策",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "复杂系统靠分布式个体与简单规则自下而上涌现，越想中心化控制越脆弱",
       "domains": [
         "复杂系统",
@@ -840,6 +904,7 @@
         "凯文凯利会怎么看"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/shikong"
     },
@@ -850,6 +915,8 @@
       "author": "彼得·弗兰科潘",
       "version": "0.1.0",
       "category": "历史、周期与权力",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "用通道与流动重写世界史，谁控制贸易节点谁收租，商品、宗教、疾病、货币同路而行",
       "domains": [
         "地缘政治",
@@ -876,6 +943,7 @@
         "这本书怎么理解通道"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/sichou-zhilu"
     },
@@ -886,6 +954,8 @@
       "author": "布莱恩·克里斯汀、汤姆·格里菲思",
       "version": "0.1.0",
       "category": "科学、技术与未来",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "把计算机科学的最优解算法搬到生活决策里——37% 法则、探索与利用、排序与缓存、过拟合与松弛",
       "domains": [
         "决策算法",
@@ -914,6 +984,7 @@
         "帮我按算法排优先级"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/suanfa-zhimei"
     },
@@ -924,6 +995,8 @@
       "author": "古斯塔夫·勒庞",
       "version": "0.1.0",
       "category": "历史、周期与权力",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "人一旦进入群体，智力下降、情绪传染、容易被断言与形象驱动",
       "domains": [
         "群体心理",
@@ -950,6 +1023,7 @@
         "这本书怎么讲群体"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/wuhe-zhizhong"
     },
@@ -960,6 +1034,8 @@
       "author": "费孝通",
       "version": "0.1.0",
       "category": "历史、周期与权力",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "中国社会的关系结构是差序格局，靠人情、面子与礼治运转，不是西方式的团体格局",
       "domains": [
         "差序格局",
@@ -987,6 +1063,7 @@
         "这本书怎么讲人情社会"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/xiangtu-zhongguo"
     },
@@ -997,6 +1074,8 @@
       "author": "尼尔·布朗、斯图尔特·基利",
       "version": "0.1.0",
       "category": "认知与决策",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "对任何结论都先找论题、理由与假设，再给证据分级、找替代原因、查遗漏信息",
       "domains": [
         "批判性思维",
@@ -1023,6 +1102,7 @@
         "帮我找论证漏洞"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/xuehui-tiwen"
     },
@@ -1033,6 +1113,8 @@
       "author": "詹姆斯·克利尔",
       "version": "0.1.0",
       "category": "人性、心智与破局",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "每天改进 1% 靠系统不靠意志力，用提示、渴求、反应、奖励四定律和身份认同把好习惯自动化",
       "domains": [
         "习惯养成",
@@ -1058,6 +1140,7 @@
         "帮我改掉这个习惯"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/yuanzi-xiguan"
     },
@@ -1068,6 +1151,8 @@
       "author": "兰小欢",
       "version": "0.1.0",
       "category": "商业、资本与博弈",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "中国经济的主角是地方政府，土地财政、城投与招商引资决定了钱往哪流、产业怎么起",
       "domains": [
         "地方政府",
@@ -1095,6 +1180,7 @@
         "地方政府为什么会这么做"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/zhishen-shinei"
     },
@@ -1105,6 +1191,8 @@
       "author": "霍华德·马克斯",
       "version": "0.1.0",
       "category": "商业、资本与博弈",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "经济、情绪与资产价格像钟摆来回摆，先判断现在站在哪个位置，再决定进攻还是防守",
       "domains": [
         "市场周期",
@@ -1131,6 +1219,7 @@
         "这本书怎么判断市场冷热"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/zhouqi"
     },
@@ -1141,6 +1230,8 @@
       "author": "理查德·道金斯",
       "version": "0.1.0",
       "category": "科学、技术与未来",
+      "depth": "card",
+      "capabilities": 0,
       "summary": "从基因视角看行为，个体是载体、基因是复制者，利他可用亲缘与互惠解释",
       "domains": [
         "演化生物学",
@@ -1167,6 +1258,7 @@
         "这本书怎么讲利他"
       ],
       "status": "active",
+      "origin": "",
       "source": "repo",
       "path": "books/zisi-de-jiyin"
     }

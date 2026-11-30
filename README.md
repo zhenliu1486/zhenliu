@@ -52,9 +52,12 @@ zhenliu/
 │       ├── persona.json          #   能问什么、别拿他问什么
 │       ├── FIDELITY.md
 │       └── references/           #   casebook / voice / research 底稿
-├── books/                        # 第 2 层·书库（一本长内容一个框架 Skill）
+├── books/                        # 第 2 层·书库（一本长内容一个 Skill）
 │   └── naval-baodian/
-│       └── SKILL.md              #   模型、判断清单、边界；元数据在 frontmatter
+│       ├── SKILL.md              #   入口：按问题选卡、边界、来源
+│       ├── capabilities/         #   R3 深度版才有的 RIA++ 能力卡
+│       ├── references/           #   整书理解、术语、精华长文、来源许可
+│       └── evals/                #   Darwin 兼容用例与压测结果
 ├── library/                      # 第 3 层：索引
 │   ├── catalog.json              #   提交进 git 的清单（人物 + 书，相对路径）
 │   └── INDEX.md                  #   给人看的表：人物一张、书一张
@@ -73,6 +76,7 @@ zhenliu/
 | 「A 和 B 会怎么看同一件事」 | 两次独立作答 → 共识 / 分歧 / 各自盲区 → 不排名 |
 | 「用《原子习惯》的框架看我总早起失败」 | 加载 `books/yuanzi-xiguan`，按习惯回路 + 身份认同给动作 |
 | 「有没有讲定价的书」 | 按 `books` 的 domains / best_for 出 1–3 本，附「这本书会在哪失准」 |
+| 「用纳瓦尔看我要不要辞职」 | 深度版：选 `productize-yourself` 或 `wealth-structure` 一张卡，照 E 段执行 |
 | 「体检一下人物库」 | `persona_hub.py doctor` |
 
 ## 人物库怎么长大
@@ -133,7 +137,9 @@ ZYX 的 R1（「一个人」）负责**造**，本库负责**存和用**。两�
 | 科学、技术与未来（6） | 自私的基因、科学革命的结构、复杂、算法之美、奇点临近、生命3.0 |
 | 人性、心智与破局（6） | 黑客与画家、史蒂夫·乔布斯传、被讨厌的勇气、原子习惯、深度工作、道德经 |
 
-每本的完整一张表（一句话、适合问、别拿它问）见 `library/INDEX.md`。书只有框架，不扮演作者：要「作者本人的判断」，走人物库或女娲。
+每本的完整一张表（一句话、适合问、别拿它问、深度）见 `library/INDEX.md`。书只有框架，不扮演作者：要「作者本人的判断」，走人物库或女娲。
+
+**深度版**：《纳瓦尔宝典》已走完仓颉 R3，拆成 19 张能力卡（财富结构、具体知识、杠杆、判断力、幸福与心智），每张卡有原文依据、书内案例、执行步骤与完成标准。其余 29 本目前是框架卡，拿到文字稿后逐本升级，流程见 `skills/zhenliu/references/r3-book-pipeline.md`。
 
 ## License
 
