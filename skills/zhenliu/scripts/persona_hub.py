@@ -309,6 +309,25 @@ def cmd_doctor(args) -> int:
         bad += mark == "✗"
         warn += mark == "!"
 
+    # 版本一致性：SKILL.md 的 metadata.version 是唯一事实源，CHANGELOG 顶部必须跟上
+    skill_md = SKILL_DIR / "SKILL.md"
+    changelog = SKILL_DIR / "CHANGELOG.md"
+    ver = ""
+    if skill_md.exists():
+        text = skill_md.read_text(encoding="utf-8")
+        import re as _re
+        m = _re.search(r"^\s+version:\s*\"?([0-9.]+)\"?", text, _re.M)
+        ver = m.group(1) if m else ""
+    if not ver:
+        add("!", "版本", "SKILL.md 缺 metadata.version", '在 frontmatter 补 metadata:\n  version: "x.y.z"')
+    elif changelog.exists():
+        m = _re.search(r"^##\s*v([0-9.]+)", changelog.read_text(encoding="utf-8"), _re.M)
+        cv = m.group(1) if m else ""
+        if cv and cv != ver:
+            add("✗", "版本", f"CHANGELOG 最新 {cv} ≠ SKILL.md {ver}", "对齐两处版本号再发布")
+        else:
+            add("✓", "版本", f"SKILL.md {ver} = CHANGELOG {cv or '无条目'}")
+
     catalog_path = LIB_DIR / "catalog.json"
     if not catalog_path.exists():
         add("✗", "catalog", "缺少 library/catalog.json", "先跑 python3 scripts/persona_hub.py catalog")

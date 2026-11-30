@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v0.3.11 — 2026-11-30
+
+- `SKILL.md` 补 `metadata.version`，与 CHANGELOG 一起成为版本事实源；`doctor` 新增版本一致性检查（不一致直接 ✗）。
+
 ## v0.3.10 — 2026-11-30
 
 - `scripts/install.sh` 改为「更新所有已有副本」：只更新第一个宿主会让其余停在旧版（和 ZYX 一样踩过）。
